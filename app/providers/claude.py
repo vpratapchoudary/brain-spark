@@ -5,7 +5,13 @@ from anthropic.types.beta import BetaContentBlockParam
 
 from app.config import ProviderId
 from app.prompt import OUTPUT_SCHEMA, system_prompt, user_prompt
-from app.providers.base import ProviderError, decode_json, error_detail, is_retryable_status
+from app.providers.base import (
+    ContentRefused,
+    ProviderError,
+    decode_json,
+    error_detail,
+    is_retryable_status,
+)
 from app.schemas import QuizRequest
 
 
@@ -32,11 +38,6 @@ class ClaudeProvider:
             )
         content.append({"type": "text", "text": user_prompt(req)})
 
-        # Server-side refusal fallback exists for these models only (not Haiku).
-        extra: dict[str, Any] = {}
-        if self.model in ("claude-sonnet-5-5", "claude-opus-5-5"):
-            extra = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
-
         try:
             response = await self.client.beta.messages.create(
                 model=self.model,
@@ -47,7 +48,6 @@ class ClaudeProvider:
                     "effort": "low",
                     "format": {"type": "json_schema", "schema": OUTPUT_SCHEMA},
                 },
-                **extra,
             )
         except anthropic.APIStatusError as exc:
             body = exc.body if isinstance(exc.body, dict) else {}
@@ -63,7 +63,7 @@ class ClaudeProvider:
             ) from exc
 
         if response.stop_reason == "refusal":
-            raise ProviderError("claude refused the request", retryable=False)
+            raise ContentRefused("claude refused the request")
         if response.stop_reason == "max_tokens":
             raise ProviderError("claude response was truncated", retryable=False)
         return decode_json(next((b.text for b in response.content if b.type == "text"), None))

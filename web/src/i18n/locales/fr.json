@@ -87,6 +87,7 @@
   "offlineNotice": "L'IA est indisponible : voici des questions générales, sans lien avec ton sujet.",
   "rateLimitNotice": "Trop de quiz d'un coup. Attends une minute puis réessaie.",
   "budgetNotice": "La limite de quiz du jour est atteinte. Reviens demain.",
+  "refusedNotice": "Impossible de créer un quiz là-dessus. Essaie un autre sujet ou une autre photo.",
   "rejectedNotice": "Cette demande n'a pas pu être traitée. Essaie un sujet plus court ou une autre photo.",
   "imageErrorNotice": "Impossible de lire cette image. Utilise une photo JPEG ou PNG.",
   "quickTopics": [

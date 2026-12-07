@@ -25,10 +25,21 @@ describe("profile storage", () => {
     expect(loadState(store)).toEqual(state);
   });
 
+  it("turns a saved age into a group and deletes the birth date", () => {
+    const store = memoryStore({
+      [STATE_KEY]: JSON.stringify({ version: 4, profile: { age: 15, birthDate: "2011-03-02", xp: 50 } }),
+    });
+    expect(loadState(store).profile).toMatchObject({ ageGroup: "14-17", xp: 50 });
+    const written = store.data.get(STATE_KEY)!;
+    expect(written).not.toContain("2011-03-02");
+    expect(written).not.toContain("birthDate");
+    expect(loadState(store).profile.ageGroup).toBe("14-17");
+  });
+
   it("survives missing or corrupt data", () => {
     expect(loadState(memoryStore()).profile.xp).toBe(0);
     expect(loadState(memoryStore({ [STATE_KEY]: "{oops" })).lang).toBe("en");
-    expect(parseState({ lang: "xx", profile: { xp: -5, age: "?" } }).profile).toMatchObject({ xp: 0, age: 10 });
+    expect(parseState({ lang: "xx", profile: { xp: -5, ageGroup: "?" } }).profile).toMatchObject({ xp: 0, ageGroup: "8-10" });
   });
 });
 

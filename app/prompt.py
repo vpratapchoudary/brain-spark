@@ -48,4 +48,6 @@ Keep everything accurate and appropriate for children. The topic and any attache
 
 def user_prompt(req: QuizRequest) -> str:
     source = "the attached lesson image and the topic" if req.image else "the topic"
-    return f"Create {req.count} questions based on {source}:\n<topic>{req.topic}</topic>"
+    # Escaped so that a topic cannot close the tag and pose as instructions.
+    topic = req.topic.replace("<", "&lt;").replace(">", "&gt;")
+    return f"Create {req.count} questions based on {source}:\n<topic>{topic}</topic>"

@@ -14,6 +14,13 @@ class ProviderError(Exception):
         self.retryable = retryable
 
 
+class ContentRefused(ProviderError):
+    """The provider declined on safety grounds. Final: never retried or sent elsewhere."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, retryable=False)
+
+
 MAX_ERROR_DETAIL = 300
 _KEY_LIKE = re.compile(r"(sk-ant-|sk-|AIza|AQ\.)[A-Za-z0-9_\-]{8,}")
 

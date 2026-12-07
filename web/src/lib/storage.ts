@@ -6,20 +6,19 @@
  */
 import { BADGES } from "./definitions";
 import type { AnswerRecord, QuizSession } from "./quiz";
-import { clampAge } from "./scoring";
-import { LOCALES, type Locale, type Profile, type Question, type SavedState } from "./types";
+import { ageBracket } from "./scoring";
+import { AGE_GROUPS, LOCALES, type AgeBracket, type Locale, type Profile, type Question, type SavedState } from "./types";
 
 export const STATE_KEY = "brain_spark_state_v3";
 export const SESSION_KEY = "brain_spark_session_v1";
-export const STATE_VERSION = 4;
+export const STATE_VERSION = 5;
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 type Raw = Record<string, unknown>;
 
 export const defaultProfile: Profile = {
   nickname: "",
-  age: 10,
-  birthDate: "",
+  ageGroup: "8-10",
   xp: 0,
   stars: 0,
   quizzesCompleted: 0,
@@ -32,6 +31,12 @@ export const defaultProfile: Profile = {
 const MIGRATIONS: Record<number, (raw: Raw) => Raw> = {
   // The original page kept the user's AI API key here. Drop it.
   3: ({ customApiKey: _k, customProvider: _p, customModel: _m, ...rest }) => rest,
+  // An exact age and a birth date became an age group.
+  4: (raw) => {
+    if (!isObject(raw.profile)) return raw;
+    const { age, birthDate: _b, ...profile } = raw.profile;
+    return { ...raw, profile: typeof age === "number" ? { ...profile, ageGroup: ageBracket(age) } : profile };
+  },
 };
 
 const isObject = (v: unknown): v is Raw => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -56,8 +61,7 @@ export function parseState(raw: unknown): SavedState {
         : "auto",
     profile: {
       nickname: text(p.nickname).slice(0, 24),
-      age: clampAge(p.age),
-      birthDate: text(p.birthDate),
+      ageGroup: AGE_GROUPS.includes(p.ageGroup as AgeBracket) ? (p.ageGroup as AgeBracket) : defaultProfile.ageGroup,
       xp: count(p.xp),
       stars: count(p.stars),
       quizzesCompleted: count(p.quizzesCompleted),

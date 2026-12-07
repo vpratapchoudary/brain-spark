@@ -10,7 +10,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from app.config import ProviderId
-from app.providers.base import ProviderError, QuizProvider
+from app.providers.base import ContentRefused, ProviderError, QuizProvider
 from app.schemas import Question, QuizRequest
 
 log = logging.getLogger("brain_spark.providers")
@@ -71,6 +71,9 @@ class ProviderRouter:
                     questions = validate_questions(raw, req.count)
                 except TimeoutError:
                     error = ProviderError("timed out", retryable=True)
+                except ContentRefused as exc:
+                    log.warning("provider=%s refused: %s", name, exc)
+                    raise
                 except ProviderError as exc:
                     error = exc
                 except Exception as exc:  # SDK surprises must not take the request down

@@ -1,11 +1,11 @@
 import { Cake, Camera, ImagePlus, Rocket, Timer, Trash2, Wand2, XCircle } from "lucide-react";
 import { useRef, type ChangeEvent } from "react";
+import { AgeGroupPicker } from "../components/AgeGroupPicker";
 import { BackBar } from "../components/BackBar";
 import { TOPIC_ICONS } from "../components/icons";
 import type { Messages } from "../i18n";
 import { prepareImage } from "../lib/image";
-import { clampAge } from "../lib/scoring";
-import type { Difficulty, QuestionCount } from "../lib/types";
+import type { AgeBracket, Difficulty, QuestionCount } from "../lib/types";
 
 export interface Draft {
   topic: string;
@@ -17,10 +17,10 @@ export interface Draft {
 
 interface Props {
   t: Messages;
-  age: number;
+  ageGroup: AgeBracket;
   draft: Draft;
   onDraft: (changes: Partial<Draft>) => void;
-  onAge: (age: number) => void;
+  onAgeGroup: (ageGroup: AgeBracket) => void;
   onSubmit: () => void;
   onBack: () => void;
   onImageError: () => void;
@@ -28,7 +28,7 @@ interface Props {
 
 const PILL = "tactile-btn py-2.5 rounded-xl font-bold text-xs sm:text-sm border-2 transition-all cursor-pointer";
 
-export function Setup({ t, age, draft, onDraft, onAge, onSubmit, onBack, onImageError }: Props) {
+export function Setup({ t, ageGroup, draft, onDraft, onAgeGroup, onSubmit, onBack, onImageError }: Props) {
   const topicInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const difficulties: [Difficulty, string][] = [
@@ -133,13 +133,9 @@ export function Setup({ t, age, draft, onDraft, onAge, onSubmit, onBack, onImage
                   <Cake className="w-3.5 h-3.5 text-sun" />
                   <span>{t.ageCalibrationLabel}</span>
                 </span>
-                <span id="setup-age-badge" className="px-2.5 py-0.5 rounded-full bg-white border border-amber-300 text-xs font-extrabold text-amber-900">{t.ageBadgePrefix} {age}</span>
+                <span id="setup-age-badge" className="px-2.5 py-0.5 rounded-full bg-white border border-amber-300 text-xs font-extrabold text-amber-900">{t.ageBadgePrefix} {ageGroup}</span>
               </div>
-              <div className="flex items-center gap-2 pt-1">
-                <button type="button" aria-label="Younger" onClick={() => onAge(clampAge(age - 1))} className="w-8 h-8 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 font-extrabold text-ink flex items-center justify-center cursor-pointer">-</button>
-                <input type="range" min={5} max={99} value={age} aria-label={t.ageCalibrationLabel} onChange={(e) => onAge(clampAge(e.target.value))} className="w-full accent-sun cursor-pointer" />
-                <button type="button" id="setup-age-plus" aria-label="Older" onClick={() => onAge(clampAge(age + 1))} className="w-8 h-8 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 font-extrabold text-ink flex items-center justify-center cursor-pointer">+</button>
-              </div>
+              <AgeGroupPicker label={t.ageCalibrationLabel} value={ageGroup} onChange={onAgeGroup} />
             </div>
 
             <div className="md:col-span-5 space-y-2 bg-cream p-4 rounded-2xl border border-slate-200/80">

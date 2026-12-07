@@ -1,6 +1,6 @@
 import pytest
 
-from app.providers.base import ProviderError
+from app.providers.base import ContentRefused, ProviderError
 from app.providers.router import AllProvidersFailed, ProviderRouter
 from tests.conftest import FakeProvider, no_sleep, quiz, quiz_request
 
@@ -49,3 +49,11 @@ async def test_requested_provider_goes_first() -> None:
     _, source = await router(gemini, claude).generate(quiz_request(provider="claude"))
     assert source == "claude"
     assert gemini.calls == 0
+
+
+async def test_refusal_is_not_retried_or_failed_over() -> None:
+    gemini = FakeProvider("gemini", ContentRefused("blocked"))
+    claude = FakeProvider("claude", quiz())
+    with pytest.raises(ContentRefused):
+        await router(gemini, claude).generate(quiz_request())
+    assert (gemini.calls, claude.calls) == (1, 0)

@@ -23,21 +23,7 @@ export function equippedAvatar(profile: Profile) {
   return found && level >= found.minLevel ? found : AVATARS[0];
 }
 
-export function clampAge(value: unknown): number {
-  return Math.min(99, Math.max(5, Math.round(Number(value)) || 10));
-}
-
-/** Age in whole years, or null if the date is unusable or outside 5-99. */
-export function ageFromBirthDate(birthDate: string, today = new Date()): number | null {
-  const [year, month, day] = birthDate.split("-").map(Number);
-  if (!year || !month || !day) return null;
-  let age = today.getFullYear() - year;
-  const monthDiff = today.getMonth() + 1 - month;
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < day)) age--;
-  return age >= 5 && age <= 99 ? age : null;
-}
-
-/** Only this coarse group leaves the device; never the birth date or nickname. */
+/** The group for an exact age. Only used to convert profiles saved with an age. */
 export function ageBracket(age: number): AgeBracket {
   if (age <= 7) return "5-7";
   if (age <= 10) return "8-10";

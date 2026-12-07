@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.auth import require_user
 from app.fallback import offline_questions
+from app.providers.base import ContentRefused
 from app.providers.router import AllProvidersFailed
 from app.schemas import QuizRequest, QuizResponse
 
@@ -36,6 +37,8 @@ async def generate(body: QuizRequest, request: Request) -> QuizResponse:
         try:
             questions, source = await state.providers.generate(body)
             return QuizResponse(questions=questions, source=source)
+        except ContentRefused as exc:
+            raise HTTPException(422, "content_refused") from exc
         except AllProvidersFailed:
             pass
 

@@ -12,7 +12,7 @@ import pytest
 from google import genai
 from google.genai import types
 
-from app.providers.base import ProviderError, error_detail
+from app.providers.base import ContentRefused, ProviderError, error_detail
 from app.providers.claude import ClaudeProvider
 from app.providers.gemini import GeminiProvider
 from app.providers.router import validate_questions
@@ -56,7 +56,7 @@ async def test_claude_success_and_request_shape() -> None:
     assert len(validate_questions(raw, 5)) == 5
     assert seen["model"] == "claude-sonnet-5-5"
     assert seen["output_config"]["format"]["type"] == "json_schema"
-    assert seen["fallbacks"] == "default"
+    assert "fallbacks" not in seen  # a refusal must not be answered by another model
     assert [b["type"] for b in seen["messages"][0]["content"]] == ["image", "text"]
     # Rejected with a 400 by this model.
     assert not {"tool_choice", "temperature", "thinking"} & set(seen)
@@ -74,11 +74,10 @@ async def test_claude_http_errors(status: int, retryable: bool) -> None:
     assert str(caught.value) == f"claude HTTP {status}: credit too low"
 
 
-async def test_claude_refusal_is_not_retried() -> None:
+async def test_claude_refusal_is_final() -> None:
     provider = claude_with(lambda _: httpx2.Response(200, json=claude_message("", "refusal")))
-    with pytest.raises(ProviderError) as caught:
+    with pytest.raises(ContentRefused):
         await provider.generate(quiz_request())
-    assert not caught.value.retryable
 
 
 def gemini_with(handler: Callable[[httpx.Request], httpx.Response]) -> GeminiProvider:
@@ -107,6 +106,31 @@ async def test_gemini_success_and_request_shape() -> None:
     assert "test-key" not in seen["url"]  # the key travels in a header
     assert seen["body"]["generationConfig"]["responseMimeType"] == "application/json"
     assert len(seen["body"]["contents"][0]["parts"]) == 2
+    safety = seen["body"]["safetySettings"]
+    assert len(safety) == 4
+    assert {s["threshold"] for s in safety} == {"BLOCK_LOW_AND_ABOVE"}
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        {"promptFeedback": {"blockReason": "SAFETY"}},
+        {"promptFeedback": {"blockReason": "PROHIBITED_CONTENT"}},
+        {"candidates": [{"finishReason": "SAFETY"}]},
+        {"candidates": [{"finishReason": "PROHIBITED_CONTENT"}]},
+    ],
+)
+async def test_gemini_safety_block_is_final(reply: dict[str, Any]) -> None:
+    provider = gemini_with(lambda _: httpx.Response(200, json=reply))
+    with pytest.raises(ContentRefused):
+        await provider.generate(quiz_request())
+
+
+async def test_gemini_empty_reply_without_a_block_is_retryable() -> None:
+    provider = gemini_with(lambda _: httpx.Response(200, json={"candidates": []}))
+    with pytest.raises(ProviderError) as caught:
+        await provider.generate(quiz_request())
+    assert caught.value.retryable
 
 
 @pytest.mark.parametrize(

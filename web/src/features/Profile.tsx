@@ -1,10 +1,11 @@
 import { Cake, Lock, Medal, SmilePlus, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
+import { AgeGroupPicker } from "../components/AgeGroupPicker";
 import { BackBar } from "../components/BackBar";
 import { AvatarIcon, BADGE_ICONS } from "../components/icons";
 import { format, type Messages } from "../i18n";
 import { AVATARS, BADGES } from "../lib/definitions";
-import { ageFromBirthDate, clampAge, computeRank, equippedAvatar } from "../lib/scoring";
+import { computeRank, equippedAvatar } from "../lib/scoring";
 import type { Profile as ProfileData } from "../lib/types";
 
 interface Props {
@@ -16,7 +17,6 @@ interface Props {
 
 const CARD = "bg-card rounded-3xl p-6 sm:p-8 shadow-card border-2";
 const FIELD = "px-4 py-2.5 rounded-xl bg-cream border-2 border-slate-200 focus:border-sun focus:bg-white focus:outline-none text-sm font-bold text-ink";
-const STEP = "w-10 h-10 rounded-xl bg-cream hover:bg-amber-100 border-2 border-slate-200 font-extrabold text-ink cursor-pointer";
 
 export function Profile({ t, profile, onChange, onBack }: Props) {
   const [nickname, setNickname] = useState(profile.nickname);
@@ -81,9 +81,9 @@ export function Profile({ t, profile, onChange, onBack }: Props) {
             <h3 className="font-display font-bold text-xl text-ink flex items-center gap-2">
               <Cake className="w-5 h-5 text-sun" /><span>Explorer Identity & Age Calibration</span>
             </h3>
-            <p className="text-xs sm:text-sm font-medium text-muted">Set your explorer nickname and birth date or age so Brain Spark tailors every quiz just for you.</p>
+            <p className="text-xs sm:text-sm font-medium text-muted">Set your explorer nickname and age group so Brain Spark tailors every quiz just for you.</p>
           </div>
-          <span id="profile-age-pill" className="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs">{t.ageBadgePrefix} {profile.age}</span>
+          <span id="profile-age-pill" className="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs">{t.ageBadgePrefix} {profile.ageGroup}</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); onChange({ nickname: nickname.trim() }); setSaved(true); }}>
@@ -95,16 +95,8 @@ export function Profile({ t, profile, onChange, onBack }: Props) {
             {saved && <p className="text-xs font-bold text-emeraldDeep">Nickname saved!</p>}
           </form>
           <div className="space-y-2">
-            <label htmlFor="profile-dob-input" className="block text-xs font-extrabold uppercase tracking-wider text-muted">Birth Date (Auto-Calculates Age)</label>
-            <div className="flex items-center gap-2">
-              <input id="profile-dob-input" type="date" value={profile.birthDate} className={`flex-1 ${FIELD}`}
-                onChange={(e) => {
-                  const age = ageFromBirthDate(e.target.value);
-                  onChange({ birthDate: e.target.value, ...(age === null ? {} : { age }) });
-                }} />
-              <button type="button" aria-label="Younger" onClick={() => onChange({ age: clampAge(profile.age - 1) })} className={STEP}>-</button>
-              <button type="button" aria-label="Older" onClick={() => onChange({ age: clampAge(profile.age + 1) })} className={STEP}>+</button>
-            </div>
+            <span className="block text-xs font-extrabold uppercase tracking-wider text-muted">{t.ageCalibrationLabel}</span>
+            <AgeGroupPicker label={t.ageCalibrationLabel} value={profile.ageGroup} onChange={(ageGroup) => onChange({ ageGroup })} />
           </div>
         </div>
       </div>

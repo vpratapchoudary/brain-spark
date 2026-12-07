@@ -16,7 +16,7 @@ import { format, useMessages } from "./i18n";
 import { offlineQuestions } from "./lib/fallback";
 import { downloadLogoPng } from "./lib/image";
 import { answer, isAnswered, nextQuestion, startSession, tick, type QuizSession } from "./lib/quiz";
-import { ageBracket, computeRank, finishQuiz, type QuizResult } from "./lib/scoring";
+import { computeRank, finishQuiz, type QuizResult } from "./lib/scoring";
 import { celebrateConfetti, sounds } from "./lib/sound";
 import { speak, stopSpeaking } from "./lib/speech";
 import { loadSession, loadState, saveSession, saveState } from "./lib/storage";
@@ -139,7 +139,7 @@ export default function App() {
       topic,
       difficulty: draft.difficulty,
       count: draft.count,
-      age_bracket: ageBracket(profile.age),
+      age_bracket: profile.ageGroup,
       locale: lang,
     };
     const preferred = saved.preferredProvider;
@@ -163,7 +163,8 @@ export default function App() {
         if (id !== requestId.current) return;
         setView("setup");
         showNotice(
-          error.status !== 429 ? t!.rejectedNotice
+          error.detail === "content_refused" ? t!.refusedNotice
+            : error.status !== 429 ? t!.rejectedNotice
             : error.detail === "budget_exhausted" ? t!.budgetNotice
             : t!.rateLimitNotice,
           "error",
@@ -238,8 +239,8 @@ export default function App() {
           <Lobby t={t} navigate={navigate} onSignOut={auth.email ? () => setConfirmSignOut(true) : undefined} />
         )}
         {view === "setup" && (
-          <Setup t={t} age={profile.age} draft={draft} onDraft={(c) => setDraft((d) => ({ ...d, ...c }))}
-            onAge={(age) => patchProfile({ age })} onSubmit={() => void startQuiz()} onBack={home}
+          <Setup t={t} ageGroup={profile.ageGroup} draft={draft} onDraft={(c) => setDraft((d) => ({ ...d, ...c }))}
+            onAgeGroup={(ageGroup) => patchProfile({ ageGroup })} onSubmit={() => void startQuiz()} onBack={home}
             onImageError={() => showNotice(t.imageErrorNotice, "error")} />
         )}
         {view === "loading" && <Loading t={t} topic={draft.topic} />}

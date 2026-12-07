@@ -10,14 +10,14 @@ export type QuestionCount = QuizRequest["count"];
 export type ProviderId = NonNullable<QuizRequest["provider"]>;
 export type ProviderChoice = ProviderId | "auto";
 
+export const AGE_GROUPS: readonly AgeBracket[] = ["5-7", "8-10", "11-13", "14-17", "18+"];
 export const LOCALES: readonly Locale[] = ["en", "fr", "es", "hi", "kn", "te"];
 
 export type View = "lobby" | "setup" | "loading" | "quiz" | "summary" | "profile" | "settings";
 
 export interface Profile {
   nickname: string;
-  age: number;
-  birthDate: string;
+  ageGroup: AgeBracket;
   xp: number;
   stars: number;
   quizzesCompleted: number;

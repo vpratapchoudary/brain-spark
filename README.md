@@ -120,11 +120,14 @@ with each from Settings.
   calls when retrying and failing over. Set spend limits in both provider consoles too.
 - Logs record provider, outcome, duration and the provider's error message (trimmed, with
   key-like text redacted). The app never logs topics, prompts or photos itself.
-- A student's birth date and nickname stay in the browser. Only an age group is sent.
+- No birth date or exact age is asked for. The nickname stays in the browser; only the age group is sent.
 
 ## Known limitations
 
-- No content moderation beyond the system prompt and the providers' own safety filters.
+- No content moderation beyond the system prompt and the providers' own safety filters (Gemini's
+  are set to their strictest level). A refusal is final and the player is asked for another topic,
+  but a model that answers anyway is not checked.
+- The age group is whatever the browser sends; it is not access control.
 - Some labels (for example on the Profile and Summary screens) are English in every language,
   as in the original.
 - Progress is stored in one browser; it does not follow the player to another device.

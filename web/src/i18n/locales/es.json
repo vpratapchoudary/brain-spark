@@ -87,6 +87,7 @@
   "offlineNotice": "La IA no está disponible: estas son preguntas generales, no sobre tu tema.",
   "rateLimitNotice": "Demasiados quizzes seguidos. Espera un minuto e inténtalo de nuevo.",
   "budgetNotice": "Se alcanzó el límite de quizzes de hoy. Vuelve mañana.",
+  "refusedNotice": "No podemos crear un quiz sobre eso. Prueba con otro tema u otra foto.",
   "rejectedNotice": "No se pudo procesar la solicitud. Prueba un tema más corto u otra foto.",
   "imageErrorNotice": "No se pudo leer la imagen. Usa una foto JPEG o PNG.",
   "quickTopics": [

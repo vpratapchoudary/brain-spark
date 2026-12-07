@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from app.config import Settings
 from app.fallback import offline_questions
 from app.main import create_app
-from app.providers.base import ProviderError
+from app.providers.base import ContentRefused, ProviderError
 from app.providers.router import ProviderRouter
 from tests.conftest import FakeProvider, no_sleep, quiz, request_body
 
@@ -40,6 +40,11 @@ def test_offline_without_keys(count: int) -> None:
 def test_offline_when_provider_fails() -> None:
     response = client(ProviderError("401", retryable=False)).post(URL, json=request_body())
     assert response.json()["source"] == "offline"
+
+
+def test_refusal_is_reported_instead_of_served_offline() -> None:
+    response = client(ContentRefused("blocked")).post(URL, json=request_body())
+    assert (response.status_code, response.json()) == (422, {"detail": "content_refused"})
 
 
 def test_offline_answers_are_shuffled() -> None:

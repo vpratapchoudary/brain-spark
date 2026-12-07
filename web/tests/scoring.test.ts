@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { answer, nextQuestion } from "../src/lib/quiz";
-import { ageBracket, ageFromBirthDate, clampAge, computeRank, equippedAvatar, finishQuiz } from "../src/lib/scoring";
+import { ageBracket, computeRank, equippedAvatar, finishQuiz } from "../src/lib/scoring";
 import { profile, session } from "./helpers";
 
 function playPerfect(total = 3) {
@@ -40,18 +40,6 @@ describe("age", () => {
     expect([5, 7, 8, 10, 11, 13, 14, 17, 18, 99].map(ageBracket)).toEqual(
       ["5-7", "5-7", "8-10", "8-10", "11-13", "11-13", "14-17", "14-17", "18+", "18+"],
     );
-  });
-
-  it("derives age from a birth date, respecting the birthday", () => {
-    const today = new Date(2026, 11, 5);
-    expect(ageFromBirthDate("2016-12-05", today)).toBe(10);
-    expect(ageFromBirthDate("2016-12-06", today)).toBe(9);
-    expect(ageFromBirthDate("2025-01-01", today)).toBeNull();
-    expect(ageFromBirthDate("", today)).toBeNull();
-  });
-
-  it("clamps typed ages", () => {
-    expect([clampAge(1), clampAge(500), clampAge("12"), clampAge("x")]).toEqual([5, 99, 12, 10]);
   });
 });
 

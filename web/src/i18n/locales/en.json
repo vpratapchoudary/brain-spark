@@ -87,6 +87,7 @@
   "offlineNotice": "The AI is unavailable, so these are general practice questions, not about your topic.",
   "rateLimitNotice": "Too many quizzes at once. Please wait a minute and try again.",
   "budgetNotice": "Today's quiz limit has been reached. Please come back tomorrow.",
+  "refusedNotice": "We can't make a quiz about that. Please try another topic or photo.",
   "rejectedNotice": "That quiz request could not be processed. Try a shorter topic or a different photo.",
   "imageErrorNotice": "That image could not be read. Please use a JPEG or PNG photo.",
   "quickTopics": [
