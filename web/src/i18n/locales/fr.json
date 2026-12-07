@@ -1,0 +1,252 @@
+{
+  "brandSubtitle": "Studio d'Apprentissage Interactif",
+  "lobbyBadge": "Bienvenue sur Brain Spark",
+  "lobbyTitle": "Prêt pour ta prochaine aventure ?",
+  "lobbySubtitle": "Crée un quiz sur n'importe quel sujet, suis ton rang et tes badges, ou configure ton studio.",
+  "lobbyQuizTitle": "Créer un Quiz",
+  "lobbyQuizDesc": "Choisis un thème, scanne une leçon ou lance un défi chronométré.",
+  "lobbyQuizCta": "Commencer",
+  "lobbyProfileTitle": "Profil Explorateur",
+  "lobbyProfileDesc": "Vois ton niveau XP, débloque des avatars et admire tes badges.",
+  "lobbyProfileCta": "Voir les Progrès",
+  "lobbySettingsTitle": "Paramètres Studio",
+  "lobbySettingsDesc": "Change la langue, active le son ou choisis ton assistant IA.",
+  "lobbySettingsCta": "Configurer",
+  "backLobby": "Retour au Lobby",
+  "setupBadge": "Créateur de Quiz IA",
+  "setupTitle": "Que veux-tu maîtriser aujourd'hui ?",
+  "setupSubtitle": "Écris un sujet ou prends en photo ton cahier pour créer un quiz sur mesure.",
+  "topicLabel": "Sujet ou Objectif",
+  "topicPlaceholder": "ex. Système solaire, Fractions, Photosynthèse, Capitales...",
+  "photoTitle": "Une page de manuel ou un exercice ?",
+  "photoSubtitle": "Prends une photo — Brain Spark créera un quiz à partir de cette page !",
+  "uploadPhotoBtn": "Photo / Image",
+  "photoReadyText": "Image prête ! Les questions seront basées sur cette page.",
+  "quickTopicsLabel": "Idées Populaires",
+  "ageCalibrationLabel": "Calibration d'Âge",
+  "ageBadgePrefix": "Âge",
+  "difficultyLabel": "Niveau de Difficulté",
+  "diffEasy": "Facile",
+  "diffMedium": "Moyen",
+  "diffHard": "Difficile",
+  "countLabel": "Questions",
+  "timerModeTitle": "Mode Chrono (20s / question)",
+  "timerModeDesc": "Gagne des étoiles bonus en répondant rapidement !",
+  "generateBtn": "Générer mon Quiz",
+  "loadingTitle": "Création du Quiz...",
+  "loadingSubtitle": "Préparation de questions stimulantes et d'indices utiles !",
+  "questionCounter": "Question {current} / {total}",
+  "listenBtn": "Écouter",
+  "exitBtn": "Quitter",
+  "exitConfirm": "Quitter ce quiz ? Ta progression sera perdue.",
+  "keepPlaying": "Continuer",
+  "exitQuiz": "Quitter",
+  "hintBtn": "Un indice ?",
+  "hideHintBtn": "Masquer l'indice",
+  "spotOn": "Bravo !",
+  "timeUp": "Temps écoulé !",
+  "notQuite": "Pas tout à fait — voici pourquoi !",
+  "speedBonus": "+1 Étoile Vitesse !",
+  "nextBtn": "Question Suivante",
+  "finishBtn": "Voir les Résultats",
+  "summaryTitle": "Quiz Terminé !",
+  "summarySubtitle": "Super travail sur",
+  "metricScore": "Score",
+  "metricAccuracy": "Précision",
+  "metricXp": "XP Gagnés",
+  "practiceMistakes": "Revoir les Erreurs",
+  "retryBtn": "Rejouer",
+  "newTopicBtn": "Nouveau Sujet",
+  "reviewHeading": "Révision des Questions",
+  "shareScore": "Partager le Score",
+  "copiedNotice": "Score copié dans le presse-papiers !",
+  "newBadgesHeading": "Nouveau Badge Débloqué !",
+  "levelLabel": "Niveau {lvl}",
+  "xpToNext": "{xp} XP avant le Niveau {next}",
+  "maxLevelReached": "Rang Maximum Atteint ! (Niveau 20)",
+  "avatarLockerTitle": "Casiers d'Avatars",
+  "avatarLockerSub": "Gagne de l'XP pour débloquer de nouveaux emblèmes !",
+  "trophyCaseTitle": "Badges de Réussite",
+  "trophyCaseSub": "Relève des défis pour collectionner les 20 badges.",
+  "unlockedLabel": "Équipé",
+  "equipLabel": "Équiper",
+  "lockedLevelLabel": "Niveau {lvl}",
+  "settingsTitle": "Paramètres du Studio",
+  "settingsSubtitle": "Personnalise la langue, les effets sonores et l'assistant IA.",
+  "settingsLangTitle": "Langue du Quiz et de l'Interface",
+  "settingsLangDesc": "Tous les menus, questions et explications s'adaptent à la langue choisie.",
+  "settingsApiTitle": "Fournisseur IA",
+  "settingsApiDesc": "Choisis l'IA qui rédige tes quiz.",
+  "settingsProviderLabel": "Fournisseur IA",
+  "settingsSoundTitle": "Effets Sonores Interactifs",
+  "settingsSoundDesc": "Joue des sons joyeux lors des bonnes réponses et des passages de niveau.",
+  "soundOn": "Son Activé",
+  "soundOff": "Son Coupé",
+  "providerAuto": "Automatique",
+  "providerNone": "Entraînement hors ligne uniquement",
+  "offlineNotice": "L'IA est indisponible : voici des questions générales, sans lien avec ton sujet.",
+  "rateLimitNotice": "Trop de quiz d'un coup. Attends une minute puis réessaie.",
+  "budgetNotice": "La limite de quiz du jour est atteinte. Reviens demain.",
+  "rejectedNotice": "Cette demande n'a pas pu être traitée. Essaie un sujet plus court ou une autre photo.",
+  "imageErrorNotice": "Impossible de lire cette image. Utilise une photo JPEG ou PNG.",
+  "quickTopics": [
+    {
+      "label": "Système Solaire",
+      "icon": "orbit",
+      "topic": "Le Système Solaire et les Planètes"
+    },
+    {
+      "label": "Dinosaures",
+      "icon": "bone",
+      "topic": "Les Dinosaures et la Préhistoire"
+    },
+    {
+      "label": "Océans",
+      "icon": "waves",
+      "topic": "Les Animaux Marins et Récifs"
+    },
+    {
+      "label": "Géographie",
+      "icon": "globe-2",
+      "topic": "Géographie Mondiale et Capitales"
+    },
+    {
+      "label": "Corps Humain",
+      "icon": "heart-pulse",
+      "topic": "Le Fonctionnement du Corps Humain"
+    },
+    {
+      "label": "Inventions",
+      "icon": "lightbulb",
+      "topic": "Grandes Inventions et Inventeurs"
+    }
+  ],
+  "ranks": [
+    "Étincelle Curieuse",
+    "Cadet Stellaire",
+    "Explorateur d'Idées",
+    "Éclaireur Malin",
+    "Voyageur Cérébral",
+    "Navigateur",
+    "Ranger Logique",
+    "Chercheur",
+    "Érudit Nova",
+    "Pionnier Cosmique",
+    "Capitaine Orbital",
+    "Sage Nébuleuse",
+    "Penseur Éclair",
+    "As Quantique",
+    "Prodige Phénix",
+    "Gardien Stellaire",
+    "Maître Cosmique",
+    "Oracle Astral",
+    "Virtuose Prisme",
+    "Légende Galactique"
+  ],
+  "avatars": {
+    "sparkles": "Étincelle",
+    "rocket": "Fusée",
+    "atom": "Atome",
+    "compass": "Boussole",
+    "brain": "Génie",
+    "supernova": "Supernova",
+    "orbit": "Anneau Orbital",
+    "zap": "Éclair",
+    "flame": "Flamme Phénix",
+    "globe": "Globe Cosmique",
+    "gem": "Prisme Quantique",
+    "galactic_crest": "Blason Galactique"
+  },
+  "badges": {
+    "first_quiz": {
+      "name": "Première Étincelle",
+      "desc": "Termine ton premier quiz"
+    },
+    "perfect_score": {
+      "name": "Perfectionniste",
+      "desc": "Obtiens 100% à un quiz"
+    },
+    "streak_3": {
+      "name": "Belle Série",
+      "desc": "3 bonnes réponses d'affilée"
+    },
+    "streak_5": {
+      "name": "Inarrêtable",
+      "desc": "5 bonnes réponses d'affilée"
+    },
+    "streak_8": {
+      "name": "Esprit Brillant",
+      "desc": "8 bonnes réponses d'affilée"
+    },
+    "speed_demon": {
+      "name": "Éclair",
+      "desc": "Gagne 3+ étoiles vitesse"
+    },
+    "speed_legend": {
+      "name": "Réflexe Supersonique",
+      "desc": "Gagne 6+ étoiles vitesse en un quiz"
+    },
+    "scholar_5": {
+      "name": "Apprenant Assidu",
+      "desc": "Termine 5 quiz"
+    },
+    "scholar_10": {
+      "name": "Champion des Quiz",
+      "desc": "Termine 10 quiz"
+    },
+    "scholar_25": {
+      "name": "Grand Érudit",
+      "desc": "Termine 25 quiz"
+    },
+    "hard_mode": {
+      "name": "Cerveau d'Or",
+      "desc": "Termine un quiz Difficile"
+    },
+    "hard_perfect": {
+      "name": "Maître Absolu",
+      "desc": "100% sur un quiz Difficile"
+    },
+    "marathon_12": {
+      "name": "Marathonien",
+      "desc": "Termine un quiz de 12 questions"
+    },
+    "photo_scanner": {
+      "name": "Scanner de Page",
+      "desc": "Crée un quiz depuis une photo"
+    },
+    "star_collector_25": {
+      "name": "Chasseur d'Étoiles",
+      "desc": "Récolte 25 étoiles"
+    },
+    "star_collector_100": {
+      "name": "Constellation",
+      "desc": "Récolte 100 étoiles"
+    },
+    "topic_explorer_3": {
+      "name": "Esprit Curieux",
+      "desc": "Explore 3 sujets différents"
+    },
+    "topic_explorer_8": {
+      "name": "Polymathe",
+      "desc": "Explore 8 sujets différents"
+    },
+    "level_10": {
+      "name": "Pionnier Cosmique",
+      "desc": "Atteins le Niveau 10"
+    },
+    "level_20": {
+      "name": "Légende Galactique",
+      "desc": "Atteins le Niveau 20 maximum"
+    }
+  },
+  "noVoiceNotice": "Cet appareil n'a pas de voix pour ta langue : la question ne peut pas être lue.",
+  "signInTitle": "Connexion d’un parent requise",
+  "signInSubtitle": "Brain Spark est privé. Connectez-vous avec un compte Google autorisé pour commencer.",
+  "signInButton": "Se connecter avec Google",
+  "signInDenied": "Ce compte ne figure pas sur la liste autorisée.",
+  "signInFailed": "La connexion a échoué. Veuillez réessayer.",
+  "signOut": "Se déconnecter",
+  "signedInAs": "Connecté en tant que {email}",
+  "signOutConfirm": "Se déconnecter ? La connexion d’un parent sera requise pour créer de nouveaux quiz.",
+  "cancel": "Annuler"
+}

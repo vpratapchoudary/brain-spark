@@ -1,0 +1,146 @@
+[
+  {
+    "question": "Which planet in our Solar System is famous for its prominent ring system?",
+    "options": [
+      "Saturn",
+      "Mars",
+      "Venus",
+      "Mercury"
+    ],
+    "correctIndex": 0,
+    "hint": "It is the sixth planet from the Sun and a gas giant.",
+    "explanation": "Saturn is surrounded by bright, wide rings made mostly of ice particles and rocky debris."
+  },
+  {
+    "question": "What process do green plants use to turn sunlight into food?",
+    "options": [
+      "Photosynthesis",
+      "Evaporation",
+      "Condensation",
+      "Fermentation"
+    ],
+    "correctIndex": 0,
+    "hint": "The word combines 'photo' (light) and 'synthesis' (putting together).",
+    "explanation": "During photosynthesis, plants use chlorophyll to convert sunlight, water, and carbon dioxide into glucose and oxygen."
+  },
+  {
+    "question": "Which organ pumps blood throughout the human body?",
+    "options": [
+      "Heart",
+      "Lungs",
+      "Stomach",
+      "Kidneys"
+    ],
+    "correctIndex": 0,
+    "hint": "It beats around 100,000 times every single day!",
+    "explanation": "The heart is a muscular organ that circulates oxygen-rich blood to every tissue in the body."
+  },
+  {
+    "question": "What is the largest ocean on Earth?",
+    "options": [
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Arctic Ocean"
+    ],
+    "correctIndex": 0,
+    "hint": "It stretches between Asia/Australia and the Americas.",
+    "explanation": "The Pacific Ocean covers more than 30% of Earth's surface, making it the largest and deepest ocean."
+  },
+  {
+    "question": "How many continents are there on Earth?",
+    "options": [
+      "7",
+      "5",
+      "6",
+      "8"
+    ],
+    "correctIndex": 0,
+    "hint": "Africa, Antarctica, Asia, Australia, Europe, North America, and South America.",
+    "explanation": "Earth has 7 continents, with Asia being the largest by both land area and population."
+  },
+  {
+    "question": "Which gas do humans breathe in that is essential for survival?",
+    "options": [
+      "Oxygen",
+      "Helium",
+      "Carbon Monoxide",
+      "Neon"
+    ],
+    "correctIndex": 0,
+    "hint": "Trees and ocean algae produce much of this gas.",
+    "explanation": "Human cells require oxygen to convert food into usable energy through cellular respiration."
+  },
+  {
+    "question": "What force keeps planets in orbit around the Sun?",
+    "options": [
+      "Gravity",
+      "Magnetism",
+      "Friction",
+      "Static Electricity"
+    ],
+    "correctIndex": 0,
+    "hint": "Isaac Newton famously studied this force after observing a falling apple.",
+    "explanation": "Gravity is the attractive force between masses that keeps moons orbiting planets and planets orbiting the Sun."
+  },
+  {
+    "question": "Which animal is the largest mammal on Earth?",
+    "options": [
+      "Blue Whale",
+      "African Elephant",
+      "Giraffe",
+      "Great White Shark"
+    ],
+    "correctIndex": 0,
+    "hint": "It lives in the ocean and can grow up to 30 meters (100 feet) long.",
+    "explanation": "The Blue Whale is the largest animal ever known to have lived on Earth."
+  },
+  {
+    "question": "What is the boiling point of pure water at sea level?",
+    "options": [
+      "100°C (212°F)",
+      "50°C (122°F)",
+      "0°C (32°F)",
+      "200°C (392°F)"
+    ],
+    "correctIndex": 0,
+    "hint": "In the Celsius scale, this number is a clean triple-digit round figure.",
+    "explanation": "At standard atmospheric pressure, pure water boils and turns into steam at 100°C (212°F)."
+  },
+  {
+    "question": "Which part of a plant anchors it into the soil and absorbs water?",
+    "options": [
+      "Roots",
+      "Petals",
+      "Leaves",
+      "Stamen"
+    ],
+    "correctIndex": 0,
+    "hint": "This part usually grows underground beneath the stem.",
+    "explanation": "Roots anchor the plant firmly in the ground and absorb water and minerals from the soil."
+  },
+  {
+    "question": "What is the closest star to Earth?",
+    "options": [
+      "The Sun",
+      "Proxima Centauri",
+      "Sirius",
+      "Polaris"
+    ],
+    "correctIndex": 0,
+    "hint": "It lights up our daytime sky!",
+    "explanation": "The Sun is our local star, located about 150 million kilometers (93 million miles) from Earth."
+  },
+  {
+    "question": "Which instrument is used to look closely at tiny cells and microorganisms?",
+    "options": [
+      "Microscope",
+      "Telescope",
+      "Barometer",
+      "Compass"
+    ],
+    "correctIndex": 0,
+    "hint": "Its name starts with 'micro-', meaning very small.",
+    "explanation": "A microscope uses lenses to magnify tiny objects that cannot be seen clearly with the naked eye."
+  }
+]

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: brain-spark
+    runtime: docker
+    plan: free
+    numInstances: 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_PROVIDERS_ENABLED
+        value: gemini,claude
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: DAILY_REQUEST_BUDGET
+        value: "30"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: ALLOWED_EMAILS
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false

@@ -1,0 +1,28 @@
+# Change `app` to your own unique name before `fly launch --no-deploy`.
+app = "brain-spark-change-me"
+primary_region = "iad"
+
+[env]
+  PORT = "8080"
+  AI_PROVIDER = "gemini"
+  AI_PROVIDERS_ENABLED = "gemini,claude"
+  TRUST_PROXY_HEADERS = "true"
+  RATE_LIMIT_PER_MINUTE = "10"
+  DAILY_REQUEST_BUDGET = "500"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "3s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

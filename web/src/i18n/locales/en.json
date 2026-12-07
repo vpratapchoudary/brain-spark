@@ -1,0 +1,252 @@
+{
+  "brandSubtitle": "Interactive Learning Studio",
+  "lobbyBadge": "Welcome to Brain Spark",
+  "lobbyTitle": "Ready for Your Next Adventure?",
+  "lobbySubtitle": "Create a custom quiz on any topic, track your explorer rank and badges, or customize your studio settings.",
+  "lobbyQuizTitle": "Make a Quiz",
+  "lobbyQuizDesc": "Pick any topic, scan a lesson page, or launch a timed challenge.",
+  "lobbyQuizCta": "Start Creating",
+  "lobbyProfileTitle": "Explorer Profile",
+  "lobbyProfileDesc": "Check your XP level, unlock cosmic avatars, and view your badges.",
+  "lobbyProfileCta": "View Progress",
+  "lobbySettingsTitle": "Studio Settings",
+  "lobbySettingsDesc": "Switch language, toggle audio, or choose your AI helper.",
+  "lobbySettingsCta": "Configure Studio",
+  "backLobby": "Back to Lobby",
+  "setupBadge": "AI Quiz Maker",
+  "setupTitle": "What do you want to master today?",
+  "setupSubtitle": "Type any topic, paste a lesson excerpt, or snap a photo of your textbook to create a quiz.",
+  "topicLabel": "Topic or Learning Goal",
+  "topicPlaceholder": "e.g., Solar System, Fractions, Photosynthesis, World Capitals...",
+  "photoTitle": "Have a textbook page or worksheet?",
+  "photoSubtitle": "Take a photo or upload a screenshot—Brain Spark will build a quiz from it!",
+  "uploadPhotoBtn": "Snap / Upload Photo",
+  "photoReadyText": "Image ready! Questions will be tailored to this page.",
+  "quickTopicsLabel": "Popular Sparks",
+  "ageCalibrationLabel": "Age Calibration",
+  "ageBadgePrefix": "Age",
+  "difficultyLabel": "Difficulty Level",
+  "diffEasy": "Easy",
+  "diffMedium": "Medium",
+  "diffHard": "Hard",
+  "countLabel": "Questions",
+  "timerModeTitle": "Speed Round Timer (20s / question)",
+  "timerModeDesc": "Earn bonus speed stars when you answer quickly!",
+  "generateBtn": "Generate My Quiz",
+  "loadingTitle": "Crafting Your Quiz...",
+  "loadingSubtitle": "Designing brain-boosting questions and helpful clues just for you!",
+  "questionCounter": "Question {current} / {total}",
+  "listenBtn": "Listen",
+  "exitBtn": "Exit",
+  "exitConfirm": "Leave this quiz? Your progress in this round will be lost.",
+  "keepPlaying": "Keep Playing",
+  "exitQuiz": "Exit Quiz",
+  "hintBtn": "Need a Clue?",
+  "hideHintBtn": "Hide Clue",
+  "spotOn": "Spot on!",
+  "timeUp": "Time's up!",
+  "notQuite": "Not quite—let's see why!",
+  "speedBonus": "+1 Speed Star!",
+  "nextBtn": "Next Question",
+  "finishBtn": "See Results",
+  "summaryTitle": "Quiz Complete!",
+  "summarySubtitle": "Awesome effort exploring",
+  "metricScore": "Score",
+  "metricAccuracy": "Accuracy",
+  "metricXp": "XP Earned",
+  "practiceMistakes": "Practice Mistakes",
+  "retryBtn": "Play Again",
+  "newTopicBtn": "New Topic",
+  "reviewHeading": "Question Review",
+  "shareScore": "Share Score",
+  "copiedNotice": "Quiz scorecard copied to clipboard!",
+  "newBadgesHeading": "New Achievement Badge Unlocked!",
+  "levelLabel": "Level {lvl}",
+  "xpToNext": "{xp} XP to Level {next}",
+  "maxLevelReached": "Max Rank Achieved! (Level 20)",
+  "avatarLockerTitle": "Avatar Locker",
+  "avatarLockerSub": "Level up by earning XP to unlock new explorer emblems!",
+  "trophyCaseTitle": "Achievement Badges",
+  "trophyCaseSub": "Complete challenges, build streaks, and explore topics to collect all 20 badges.",
+  "unlockedLabel": "Equipped",
+  "equipLabel": "Equip",
+  "lockedLevelLabel": "Unlocks Lv.{lvl}",
+  "settingsTitle": "Studio Settings",
+  "settingsSubtitle": "Customize your learning language, audio feedback, and AI helper.",
+  "settingsLangTitle": "Quiz & Interface Language",
+  "settingsLangDesc": "All menus, questions, clues, and explanations adapt to your selected language.",
+  "settingsApiTitle": "AI Provider",
+  "settingsApiDesc": "Choose which AI writes your quizzes.",
+  "settingsProviderLabel": "AI Provider",
+  "settingsSoundTitle": "Interactive Sound Effects",
+  "settingsSoundDesc": "Play cheerful chimes when answering questions, earning streaks, and leveling up.",
+  "soundOn": "Sound On",
+  "soundOff": "Sound Muted",
+  "providerAuto": "Automatic",
+  "providerNone": "Offline practice only",
+  "offlineNotice": "The AI is unavailable, so these are general practice questions, not about your topic.",
+  "rateLimitNotice": "Too many quizzes at once. Please wait a minute and try again.",
+  "budgetNotice": "Today's quiz limit has been reached. Please come back tomorrow.",
+  "rejectedNotice": "That quiz request could not be processed. Try a shorter topic or a different photo.",
+  "imageErrorNotice": "That image could not be read. Please use a JPEG or PNG photo.",
+  "quickTopics": [
+    {
+      "label": "Solar System",
+      "icon": "orbit",
+      "topic": "The Solar System & Planets"
+    },
+    {
+      "label": "Dinosaurs",
+      "icon": "bone",
+      "topic": "Dinosaurs & Prehistoric Life"
+    },
+    {
+      "label": "Ocean Wonders",
+      "icon": "waves",
+      "topic": "Ocean Animals & Coral Reefs"
+    },
+    {
+      "label": "World Geography",
+      "icon": "globe-2",
+      "topic": "World Geography & Landmarks"
+    },
+    {
+      "label": "Human Body",
+      "icon": "heart-pulse",
+      "topic": "How the Human Body Works"
+    },
+    {
+      "label": "Inventions",
+      "icon": "lightbulb",
+      "topic": "Famous Inventions & Inventors"
+    }
+  ],
+  "ranks": [
+    "Curious Spark",
+    "Star Cadet",
+    "Idea Explorer",
+    "Puzzle Scout",
+    "Brain Voyager",
+    "Fact Navigator",
+    "Logic Ranger",
+    "Wisdom Seeker",
+    "Nova Scholar",
+    "Cosmic Pioneer",
+    "Orbit Captain",
+    "Nebula Sage",
+    "Thunder Thinker",
+    "Quantum Ace",
+    "Phoenix Prodigy",
+    "Stellar Warden",
+    "Cosmic Master",
+    "Astral Oracle",
+    "Prism Virtuoso",
+    "Galactic Legend"
+  ],
+  "avatars": {
+    "sparkles": "Sparkle",
+    "rocket": "Rocket",
+    "atom": "Atom",
+    "compass": "Compass",
+    "brain": "Genius",
+    "supernova": "Supernova",
+    "orbit": "Orbital Ring",
+    "zap": "Thunderbolt",
+    "flame": "Phoenix Flame",
+    "globe": "Cosmic Globe",
+    "gem": "Quantum Prism",
+    "galactic_crest": "Galactic Crest"
+  },
+  "badges": {
+    "first_quiz": {
+      "name": "First Spark",
+      "desc": "Complete your very first quiz"
+    },
+    "perfect_score": {
+      "name": "Perfectionist",
+      "desc": "Score 100% on a quiz"
+    },
+    "streak_3": {
+      "name": "Hot Streak",
+      "desc": "Answer 3 questions in a row correctly"
+    },
+    "streak_5": {
+      "name": "Unstoppable",
+      "desc": "Answer 5 questions in a row correctly"
+    },
+    "streak_8": {
+      "name": "Blazing Mind",
+      "desc": "Answer 8 questions in a row correctly"
+    },
+    "speed_demon": {
+      "name": "Speed Demon",
+      "desc": "Earn 3+ Speed Stars in a timed quiz"
+    },
+    "speed_legend": {
+      "name": "Lightning Reflex",
+      "desc": "Earn 6+ Speed Stars in a single quiz"
+    },
+    "scholar_5": {
+      "name": "Dedicated Learner",
+      "desc": "Complete 5 quizzes"
+    },
+    "scholar_10": {
+      "name": "Quiz Champion",
+      "desc": "Complete 10 quizzes"
+    },
+    "scholar_25": {
+      "name": "Grand Scholar",
+      "desc": "Complete 25 quizzes"
+    },
+    "hard_mode": {
+      "name": "Mastermind",
+      "desc": "Complete a Hard difficulty quiz"
+    },
+    "hard_perfect": {
+      "name": "Flawless Master",
+      "desc": "Score 100% on a Hard difficulty quiz"
+    },
+    "marathon_12": {
+      "name": "Marathon Mind",
+      "desc": "Complete a 12-question quiz"
+    },
+    "photo_scanner": {
+      "name": "Page Scanner",
+      "desc": "Create a quiz from a lesson photo"
+    },
+    "star_collector_25": {
+      "name": "Star Gatherer",
+      "desc": "Collect 25 total stars"
+    },
+    "star_collector_100": {
+      "name": "Constellation",
+      "desc": "Collect 100 total stars"
+    },
+    "topic_explorer_3": {
+      "name": "Curious Mind",
+      "desc": "Explore 3 different topics"
+    },
+    "topic_explorer_8": {
+      "name": "Polymath",
+      "desc": "Explore 8 different topics"
+    },
+    "level_10": {
+      "name": "Cosmic Pioneer",
+      "desc": "Reach Explorer Level 10"
+    },
+    "level_20": {
+      "name": "Galactic Legend",
+      "desc": "Reach the maximum Level 20"
+    }
+  },
+  "noVoiceNotice": "This device has no voice for your language, so the question cannot be read aloud.",
+  "signInTitle": "Parent sign-in required",
+  "signInSubtitle": "Brain Spark is private. Sign in with an approved Google account to start.",
+  "signInButton": "Sign in with Google",
+  "signInDenied": "That account is not on the approved list.",
+  "signInFailed": "Sign-in did not work. Please try again.",
+  "signOut": "Sign out",
+  "signedInAs": "Signed in as {email}",
+  "signOutConfirm": "Sign out? Parent sign-in will be required to make new quizzes.",
+  "cancel": "Cancel"
+}
