@@ -9,7 +9,7 @@ services:
       - key: AI_PROVIDER
         value: gemini
       - key: AI_PROVIDERS_ENABLED
-        value: gemini,claude
+        value: gemini
       - key: TRUST_PROXY_HEADERS
         value: "true"
       - key: DAILY_REQUEST_BUDGET
